@@ -16,7 +16,7 @@ def proxy(path):
         url += "?" + request.query_string.decode()
 
     headers = {k: v for k, v in request.headers.items()
-               if k.lower() not in ("host", "content-length")}
+               if k.lower() not in ("host", "content-length", "content-type")}
 
     files = {}
     for k, f in request.files.items():
